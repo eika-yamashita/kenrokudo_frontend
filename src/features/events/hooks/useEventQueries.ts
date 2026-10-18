@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { ExhibitionEvent } from '../../../api/models/ExhibitionEvent';
-import { createEvent, deleteEvent, fetchEvent, fetchEvents, fetchUpcomingEvents, updateEvent } from '../api/eventApi';
+import { createEvent, deleteEvent, fetchEvent, fetchEvents, fetchPublicEvents, updateEvent } from '../api/eventApi';
 
 export const eventsQueryKey = ['events'] as const;
 
@@ -10,10 +10,10 @@ export const useEventsQuery = () =>
     queryFn: ({ signal }) => fetchEvents(signal),
   });
 
-export const useUpcomingEventsQuery = (limit = 3) =>
+export const usePublicEventsQuery = () =>
   useQuery({
-    queryKey: [...eventsQueryKey, 'upcoming', limit],
-    queryFn: ({ signal }) => fetchUpcomingEvents(limit, signal),
+    queryKey: [...eventsQueryKey, 'public'],
+    queryFn: ({ signal }) => fetchPublicEvents(signal),
   });
 
 export const useEventQuery = (eventId?: number) =>

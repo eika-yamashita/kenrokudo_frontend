@@ -20,9 +20,9 @@ export const fetchEvents = async (signal?: AbortSignal): Promise<ExhibitionEvent
   return Array.isArray(data) ? data.map(normalizeEvent) : [];
 };
 
-export const fetchUpcomingEvents = async (limit = 3, signal?: AbortSignal): Promise<ExhibitionEvent[]> => {
+export const fetchPublicEvents = async (signal?: AbortSignal): Promise<ExhibitionEvent[]> => {
   const data = await apiClient.get<any[]>(
-    `/public/events/upcoming?limit=${limit}`,
+    '/public/events',
     '出店イベント情報の取得に失敗しました',
     signal
   );

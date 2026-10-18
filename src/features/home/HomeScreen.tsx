@@ -1,4 +1,4 @@
-import { useUpcomingEventsQuery } from '../events/hooks/useEventQueries';
+import { usePublicEventsQuery } from '../events/hooks/useEventQueries';
 import styles from './HomeScreen.module.css';
 
 const formatEventDate = (value: string) => {
@@ -8,7 +8,7 @@ const formatEventDate = (value: string) => {
 };
 
 export const HomeScreen = () => {
-  const eventsQuery = useUpcomingEventsQuery(3);
+  const eventsQuery = usePublicEventsQuery();
   const events = eventsQuery.data ?? [];
 
   return (
@@ -68,6 +68,12 @@ export const HomeScreen = () => {
             LINE
           </a>
           <a href="tel:09020156826">TEL</a>
+          <a href="https://x.com/kenrokudo" target="_blank" rel="noreferrer">
+            X
+          </a>
+          <a href="https://www.instagram.com/kenrokudo/" target="_blank" rel="noreferrer">
+            Instagram
+          </a>
         </nav>
         <p className={styles.copyright}>Copyright &copy; KENROKUDO. All Rights Reserved.</p>
       </footer>
