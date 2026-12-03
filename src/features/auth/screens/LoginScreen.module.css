@@ -1,0 +1,64 @@
+.page {
+  display: grid;
+  place-items: start center;
+  min-height: calc(100vh - var(--app-header-offset, 68px));
+  padding: clamp(36px, 8vw, 88px) 20px;
+}
+
+.card {
+  display: grid;
+  gap: 20px;
+  width: min(100%, 420px);
+  padding: 28px;
+  border: 1px solid #2f3437;
+  background: #ffffff;
+}
+
+.card h1 {
+  margin: 0 0 4px;
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.card label {
+  display: grid;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.card input {
+  width: 100%;
+  height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #2f3437;
+  border-radius: 2px;
+  font: inherit;
+}
+
+.card input:focus {
+  outline: 2px solid #2f3437;
+  outline-offset: 2px;
+}
+
+.card button {
+  min-height: 44px;
+  border: 1px solid #2f3437;
+  border-radius: 2px;
+  background: #2f3437;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.card button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.error {
+  margin: 0;
+  color: #8e3025;
+  font-size: 0.9rem;
+}

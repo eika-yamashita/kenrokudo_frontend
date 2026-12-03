@@ -1,4 +1,6 @@
 import { API_BASE } from '../../api/apiBase';
+import { getCsrfHeader } from '../../features/auth/api/csrfToken';
+import { notifyUnauthorized } from '../../features/auth/api/authEvents';
 
 type Primitive = string | number | boolean | null;
 type JsonValue = Primitive | JsonValue[] | { [key: string]: JsonValue };
@@ -72,7 +74,11 @@ async function request<T>(path: string, fallbackMessage: string, options: Reques
   const response = await fetch(buildUrl(path), {
     method,
     signal,
-    headers: isFormData || body === undefined ? undefined : { 'Content-Type': 'application/json' },
+    credentials: 'same-origin',
+    headers: {
+      ...(isFormData || body === undefined ? {} : { 'Content-Type': 'application/json' }),
+      ...(method === 'GET' ? {} : getCsrfHeader()),
+    },
     body:
       body === undefined
         ? undefined
@@ -84,6 +90,9 @@ async function request<T>(path: string, fallbackMessage: string, options: Reques
   const payload = await parseResponseText(response);
 
   if (!response.ok) {
+    if (response.status === 401) {
+      notifyUnauthorized();
+    }
     throw new ApiError(resolveErrorMessage(payload, fallbackMessage), response.status);
   }
 

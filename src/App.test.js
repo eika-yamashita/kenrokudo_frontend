@@ -18,14 +18,17 @@ jest.mock('react-router-dom', () => {
 }, { virtual: true });
 
 import App from './App';
+import { AppProviders } from './app/AppProviders';
 import { __setMockPathname } from 'react-router-dom';
+
+const renderApp = () => render(<AppProviders><App /></AppProviders>);
 
 beforeEach(() => {
   __setMockPathname('/');
 });
 
 test('renders home page hero', () => {
-  render(<App />);
+  renderApp();
   expect(screen.getByRole('heading', { name: /KENROKUDO/i })).toBeInTheDocument();
   expect(screen.getByRole('img', { name: /Leopard gecko portrait/i })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /KENROKUDO/i })).toHaveAttribute('href', '/');
@@ -33,6 +36,6 @@ test('renders home page hero', () => {
 
 test('admin header title routes to admin top', () => {
   __setMockPathname('/admin/individuals');
-  render(<App />);
+  renderApp();
   expect(screen.getByRole('link', { name: /KENROKUDO/i })).toHaveAttribute('href', '/admin');
 });

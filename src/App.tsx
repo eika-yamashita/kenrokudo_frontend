@@ -21,7 +21,10 @@ import { PairingDetailPage } from './pages/PairingDetailPage';
 import { PairingEditorPage } from './pages/PairingEditorPage';
 import { EventListPage } from './pages/EventListPage';
 import { EventUpsertPage } from './pages/EventUpsertPage';
+import { LoginPage } from './pages/LoginPage';
 import { IndividualSelectionLayout } from './features/individuals/context/IndividualSelectionContext';
+import { ProtectedRoute } from './features/auth/components/ProtectedRoute';
+import { AuthProvider } from './features/auth/context/AuthContext';
 import './styles/appShell.css';
 
 function AppContent() {
@@ -46,39 +49,42 @@ function AppContent() {
       <main className={mainClassName}>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/admin" element={<AdminMenuPage />} />
-          <Route path="/admin/masters" element={<MasterMenuPage />} />
-          <Route path="/admin/masters/species" element={<SpeciesListPage />} />
-          <Route path="/admin/masters/species/new" element={<SpeciesUpsertPage mode="create" />} />
-          <Route path="/admin/masters/species/detail/:species_id" element={<SpeciesDetailPage />} />
-          <Route path="/admin/masters/species/edit/:species_id" element={<SpeciesUpsertPage mode="edit" />} />
-          <Route path="/admin/masters/morphs" element={<MorphListPage />} />
-          <Route path="/admin/masters/morphs/new" element={<MorphUpsertPage mode="create" />} />
-          <Route path="/admin/masters/morphs/detail/:species_id/:morph_id" element={<MorphDetailPage />} />
-          <Route path="/admin/masters/morphs/edit/:species_id/:morph_id" element={<MorphUpsertPage mode="edit" />} />
-          <Route path="/admin/masters/bloodlines" element={<BloodlineListPage />} />
-          <Route path="/admin/masters/bloodlines/new" element={<BloodlineUpsertPage mode="create" />} />
-          <Route
-            path="/admin/masters/bloodlines/detail/:species_id/:morph_id/:bloodline_id"
-            element={<BloodlineDetailPage />}
-          />
-          <Route
-            path="/admin/masters/bloodlines/edit/:species_id/:morph_id/:bloodline_id"
-            element={<BloodlineUpsertPage mode="edit" />}
-          />
-          <Route path="/admin/individuals" element={<IndividualSelectionLayout />}>
-            <Route index element={<IndividualListPage />} />
-            <Route path="new" element={<IndividualCreatePage />} />
-            <Route path="detail/:species_id/:id" element={<IndividualDetailPage />} />
-            <Route path="edit/:species_id/:id" element={<IndividualEditorPage />} />
+          <Route path="/admin/login" element={<LoginPage />} />
+          <Route element={<ProtectedRoute />}>
+            <Route path="/admin" element={<AdminMenuPage />} />
+            <Route path="/admin/masters" element={<MasterMenuPage />} />
+            <Route path="/admin/masters/species" element={<SpeciesListPage />} />
+            <Route path="/admin/masters/species/new" element={<SpeciesUpsertPage mode="create" />} />
+            <Route path="/admin/masters/species/detail/:species_id" element={<SpeciesDetailPage />} />
+            <Route path="/admin/masters/species/edit/:species_id" element={<SpeciesUpsertPage mode="edit" />} />
+            <Route path="/admin/masters/morphs" element={<MorphListPage />} />
+            <Route path="/admin/masters/morphs/new" element={<MorphUpsertPage mode="create" />} />
+            <Route path="/admin/masters/morphs/detail/:species_id/:morph_id" element={<MorphDetailPage />} />
+            <Route path="/admin/masters/morphs/edit/:species_id/:morph_id" element={<MorphUpsertPage mode="edit" />} />
+            <Route path="/admin/masters/bloodlines" element={<BloodlineListPage />} />
+            <Route path="/admin/masters/bloodlines/new" element={<BloodlineUpsertPage mode="create" />} />
+            <Route
+              path="/admin/masters/bloodlines/detail/:species_id/:morph_id/:bloodline_id"
+              element={<BloodlineDetailPage />}
+            />
+            <Route
+              path="/admin/masters/bloodlines/edit/:species_id/:morph_id/:bloodline_id"
+              element={<BloodlineUpsertPage mode="edit" />}
+            />
+            <Route path="/admin/individuals" element={<IndividualSelectionLayout />}>
+              <Route index element={<IndividualListPage />} />
+              <Route path="new" element={<IndividualCreatePage />} />
+              <Route path="detail/:species_id/:id" element={<IndividualDetailPage />} />
+              <Route path="edit/:species_id/:id" element={<IndividualEditorPage />} />
+            </Route>
+            <Route path="/admin/pairings" element={<PairingListPage />} />
+            <Route path="/admin/pairings/new" element={<PairingCreatePage />} />
+            <Route path="/admin/pairings/detail/:species_id/:fiscal_year/:pairing_id" element={<PairingDetailPage />} />
+            <Route path="/admin/pairings/edit/:species_id/:fiscal_year/:pairing_id" element={<PairingEditorPage />} />
+            <Route path="/admin/events" element={<EventListPage />} />
+            <Route path="/admin/events/new" element={<EventUpsertPage mode="create" />} />
+            <Route path="/admin/events/edit/:event_id" element={<EventUpsertPage mode="edit" />} />
           </Route>
-          <Route path="/admin/pairings" element={<PairingListPage />} />
-          <Route path="/admin/pairings/new" element={<PairingCreatePage />} />
-          <Route path="/admin/pairings/detail/:species_id/:fiscal_year/:pairing_id" element={<PairingDetailPage />} />
-          <Route path="/admin/pairings/edit/:species_id/:fiscal_year/:pairing_id" element={<PairingEditorPage />} />
-          <Route path="/admin/events" element={<EventListPage />} />
-          <Route path="/admin/events/new" element={<EventUpsertPage mode="create" />} />
-          <Route path="/admin/events/edit/:event_id" element={<EventUpsertPage mode="edit" />} />
         </Routes>
       </main>
     </div>
@@ -87,9 +93,11 @@ function AppContent() {
 
 function App() {
   return (
-    <Router>
-      <AppContent />
-    </Router>
+    <AuthProvider>
+      <Router>
+        <AppContent />
+      </Router>
+    </AuthProvider>
   );
 }
 
