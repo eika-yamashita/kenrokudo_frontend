@@ -1,24 +1,17 @@
 import { adminStyles } from '../../../shared/ui/admin';
-import { useIndividualImagesQuery } from '../hooks/useIndividualQueries';
 
 type Props = {
-  speciesId: string;
-  id: string;
+  /** 代表画像のサムネイルURL（個体一覧APIの primary_thumbnail_url） */
+  imageUrl?: string | null;
+  alt: string;
   density?: 'default' | 'compact';
 };
 
-export const IndividualThumbnailCell = ({ speciesId, id, density = 'default' }: Props) => {
-  const imagesQuery = useIndividualImagesQuery(speciesId, id);
+export const IndividualThumbnailCell = ({ imageUrl, alt, density = 'default' }: Props) => {
   const thumbClassName = `${adminStyles.thumb} ${density === 'compact' ? adminStyles.thumbCompact : ''}`;
 
-  if (imagesQuery.isLoading) {
-    return <div className={`${thumbClassName} ${adminStyles.thumbPlaceholder}`}>Loading</div>;
-  }
-
-  const primaryImage = imagesQuery.data?.find((image) => image.is_primary) ?? imagesQuery.data?.[0];
-
-  return primaryImage ? (
-    <img className={thumbClassName} src={primaryImage.public_url} alt={`${speciesId}-${id}`} />
+  return imageUrl ? (
+    <img className={thumbClassName} src={imageUrl} alt={alt} loading="lazy" decoding="async" />
   ) : (
     <div className={`${thumbClassName} ${adminStyles.thumbPlaceholder}`}>No Image</div>
   );

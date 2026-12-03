@@ -29,4 +29,8 @@ export interface Individual {
   create_at?: string;
   update_user?: string;
   update_at?: string;
+  /** 代表画像の元画像URL（参照専用） */
+  primary_image_url?: string | null;
+  /** 代表画像のサムネイルURL（参照専用。サムネイルが無い場合は元画像URL） */
+  primary_thumbnail_url?: string | null;
 }

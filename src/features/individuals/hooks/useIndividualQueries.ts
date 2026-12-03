@@ -96,6 +96,8 @@ export const useUploadIndividualImageMutation = () => {
     }) => uploadIndividualImage(speciesId, id, file, isPrimary),
     onSuccess: (_, variables) => {
       void queryClient.invalidateQueries({ queryKey: ['individual-images', variables.speciesId, variables.id] });
+      // 一覧・詳細の代表画像URL（primary_thumbnail_url など）も変わるため個体のキャッシュも更新する
+      void queryClient.invalidateQueries({ queryKey: individualsQueryKey });
     },
   });
 };
@@ -119,6 +121,8 @@ export const useReplaceIndividualImageMutation = () => {
     }) => replaceIndividualImage(speciesId, id, imageId, file, isPrimary),
     onSuccess: (_, variables) => {
       void queryClient.invalidateQueries({ queryKey: ['individual-images', variables.speciesId, variables.id] });
+      // 一覧・詳細の代表画像URL（primary_thumbnail_url など）も変わるため個体のキャッシュも更新する
+      void queryClient.invalidateQueries({ queryKey: individualsQueryKey });
     },
   });
 };
@@ -131,6 +135,8 @@ export const useDeleteIndividualImageMutation = () => {
       deleteIndividualImage(speciesId, id, imageId),
     onSuccess: (_, variables) => {
       void queryClient.invalidateQueries({ queryKey: ['individual-images', variables.speciesId, variables.id] });
+      // 一覧・詳細の代表画像URL（primary_thumbnail_url など）も変わるため個体のキャッシュも更新する
+      void queryClient.invalidateQueries({ queryKey: individualsQueryKey });
     },
   });
 };
@@ -143,6 +149,8 @@ export const useSetPrimaryIndividualImageMutation = () => {
       setPrimaryIndividualImage(speciesId, id, imageId),
     onSuccess: (_, variables) => {
       void queryClient.invalidateQueries({ queryKey: ['individual-images', variables.speciesId, variables.id] });
+      // 一覧・詳細の代表画像URL（primary_thumbnail_url など）も変わるため個体のキャッシュも更新する
+      void queryClient.invalidateQueries({ queryKey: individualsQueryKey });
     },
   });
 };

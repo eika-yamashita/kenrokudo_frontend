@@ -27,7 +27,12 @@ export const IndividualImageManager = ({ images, loading, error, onSetPrimary, o
           {images.length === 0 ? <StatusBanner>画像は未登録です</StatusBanner> : null}
           {images.map((image) => (
             <div key={image.image_id} className={adminStyles.imageCard}>
-              <img src={image.public_url} alt={image.file_name ?? String(image.image_id)} />
+              <img
+                src={image.thumbnail_url ?? image.public_url}
+                alt={image.file_name ?? String(image.image_id)}
+                loading="lazy"
+                decoding="async"
+              />
               <div className={adminStyles.imageMeta}>
                 <div>{image.is_primary ? 'メイン画像' : 'サブ画像'}</div>
                 <div className={adminStyles.inlineActions}>

@@ -228,7 +228,12 @@ export const IndividualDetailScreen = ({ speciesId, id }: Props) => {
                         aria-label={`画像 ${index + 1} を表示`}
                         aria-pressed={isActive}
                       >
-                        <img src={image.public_url} alt={image.file_name ?? `thumbnail-${index + 1}`} />
+                        <img
+                          src={image.thumbnail_url ?? image.public_url}
+                          alt={image.file_name ?? `thumbnail-${index + 1}`}
+                          loading="lazy"
+                          decoding="async"
+                        />
                       </button>
                     );
                   })}

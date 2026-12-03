@@ -357,7 +357,11 @@ export const IndividualListScreen = () => {
             header: '',
             className: adminStyles.tableImageCell,
             renderCell: (individual) => (
-              <IndividualThumbnailCell speciesId={individual.species_id} id={individual.id} density="compact" />
+              <IndividualThumbnailCell
+                imageUrl={individual.primary_thumbnail_url}
+                alt={`${individual.species_id}-${individual.id}`}
+                density="compact"
+              />
             ),
           },
           { key: 'id', header: '個体ID', renderCell: (individual) => individual.id },
